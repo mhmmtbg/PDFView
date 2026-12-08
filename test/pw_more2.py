@@ -55,22 +55,7 @@ async def t(p):
     d = fitz.open(stream=out, filetype='pdf')
     print('fill text', [l for l in d[0].get_text().split('\n') if 'Elle' in l or '2026' in l], '| images', len(d[0].get_images()))
     d[0].get_pixmap(dpi=70).save(OUT + '/filled_mupdf.png')
-    # ---- dijital imza
-    p12 = base64.b64encode(open(FX + '/test_imza.p12', 'rb').read()).decode()
-    await pg.evaluate("""(b)=>{ const s=atob(b); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i); window.__p12=u; }""", p12)
-    await pg.evaluate("""(()=>{ const inp=HTMLInputElement.prototype.click; HTMLInputElement.prototype.click=function(){ if(this.type==='file'){ const f=new File([window.__p12],'test_imza.p12'); const dt=new DataTransfer(); dt.items.add(f); this.files=dt.files; this.dispatchEvent(new Event('change')); return;} return inp.call(this); }; })()""")
-    async def act():
-        await pg.evaluate("document.querySelector('#rightrail .tb[data-mode=protect]').click()")
-        await pg.click('#subbar .tb:has-text("Sertifikayla imzala")')
-        await pg.wait_for_selector('#overlay .dialog')
-        await pg.click('#overlay .dialog .db button'); await pg.wait_for_timeout(300)
-        await pg.fill('#overlay .dialog input[type=password]', '1234')
-        await pg.click('#overlay .dialog .df .tb.primary')
-    path = await grab_download(pg, act)
-    await pg.wait_for_timeout(1500)
-    print('signed', os.path.basename(path), os.path.getsize(path))
-    sigpanel = await pg.evaluate("document.querySelector('#lpBody').innerText")
-    print('sig panel:', sigpanel[:200].replace('\n', ' | '))
+    # dijital imza: pw_sig.py
     print('errors', errs[:8])
     await b.close()
 run(t)

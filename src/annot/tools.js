@@ -51,6 +51,8 @@ export class Interaction {
     if (app.view !== view) app.focusView(view);
     const doc = view.doc, tool = app.tool;
     if (e.target.closest('.note-pop, .textedit-box, .edit-hl')) return;
+    // düzenleme sürerken sayfaya tıklamak yalnız düzenlemeyi bitirir
+    if (this.editing) { e.preventDefault(); e.stopPropagation(); this.editing.commit(); return; }
     // tutamaç: seçili nesneyi boyutla
     const hd = e.target.closest && e.target.closest('.pv-layer .handle');
     if (hd && (tool === 'select' || doc.selection.size)) {

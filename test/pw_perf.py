@@ -1,0 +1,25 @@
+import base64, time
+from pw_util import *
+async def t(p):
+    b, pg, errs = await start(p)
+    data = base64.b64encode(open('/tmp/buyuk.pdf', 'rb').read()).decode()
+    await pg.evaluate("(b)=>{ const s=atob(b); const u=new Uint8Array(s.length); for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i); window.__big=u; }", data)
+    t0 = await pg.evaluate("performance.now()")
+    await pg.evaluate("""(async()=>{ window.__done=false; const app=pvApp; app.openBytes({name:'buyuk.pdf', bytes: window.__big}); })()""")
+    await pg.wait_for_function("pvApp.doc && pvApp.view && pvApp.view.pageView(0) && pvApp.view.pageView(0).renderingState === 3", timeout=60000)
+    t1 = await pg.evaluate("performance.now()")
+    print('first page rendered ms', round(t1 - t0))
+    # hızlı kaydırma: sayfa 150'ye git ve çizilme süresi
+    t2 = await pg.evaluate("performance.now()")
+    await pg.evaluate("pvApp.view.page = 150")
+    await pg.wait_for_function("pvApp.view.pageView(149).renderingState === 3", timeout=60000)
+    t3 = await pg.evaluate("performance.now()")
+    print('jump to p150 ms', round(t3 - t2))
+    # döndür + geri al (bayt işlemi)
+    t4 = await pg.evaluate("performance.now()")
+    await pg.evaluate("pvApp.doc.mutate('r', (lib)=>{ lib.getPages()[149].setRotation({type:'degrees',angle:90}) })")
+    t5 = await pg.evaluate("performance.now()")
+    print('rotate one page (pdf-lib parse+save+reload) ms', round(t5 - t4))
+    print('errors', errs[:4])
+    await b.close()
+run(t)
