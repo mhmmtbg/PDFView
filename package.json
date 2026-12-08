@@ -1,0 +1,35 @@
+{
+  "name": "pdfview",
+  "version": "1.0.0",
+  "description": "Kurulumsuz, internetsiz PDF görüntüleyici ve düzenleyici",
+  "scripts": {
+    "build": "node build.mjs",
+    "exe": "sh build_exe.sh",
+    "fixtures": "python3 test/make_fixtures.py"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mhmmtbg/pdfview.git"
+  },
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/mhmmtbg/pdfview/issues"
+  },
+  "homepage": "https://github.com/mhmmtbg/pdfview#readme",
+  "devDependencies": {
+    "@cantoo/fontkit": "^2.0.12",
+    "@cantoo/pdf-lib": "^2.11.1",
+    "@fontsource/dancing-script": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@tesseract.js-data/tur": "^1.0.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.4",
+    "lucide": "^1.89.0",
+    "node-forge": "^1.4.4",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0"
+  },
+  "private": true
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDFView</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="app">
+  <header id="menubar">
+    <div class="brand" title="PDFView"><svg viewBox="0 0 64 64" width="20" height="20"><rect x="4" y="4" width="56" height="56" rx="12" fill="#c8102e"/><path d="M20 46V18h11a8 8 0 0 1 0 16H20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 46h10" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <nav id="menus"></nav>
+    <div class="spacer"></div>
+    <button class="tb" id="btnTheme" title="Aydınlık / karanlık tema"></button>
+  </header>
+  <div id="tabbar"></div>
+  <div id="toolbar"></div>
+  <div id="subbar" hidden></div>
+  <main id="workspace">
+    <aside id="leftrail"></aside>
+    <section id="leftpanel" hidden>
+      <div class="lp-head"><span id="lpTitle"></span><div class="lp-actions" id="lpActions"></div><button class="tb sm" id="lpClose" title="Kapat"></button></div>
+      <div class="lp-body" id="lpBody"></div>
+    </section>
+    <div class="splitter" id="lpSplit" hidden></div>
+    <section id="center">
+      <div id="findbar" hidden></div>
+      <div id="views"></div>
+      <div id="home"></div>
+    </section>
+    <div class="splitter" id="rpSplit" hidden></div>
+    <section id="rightpanel" hidden>
+      <div class="rp-head"><span id="rpTitle"></span><button class="tb sm" id="rpClose" title="Kapat"></button></div>
+      <div class="rp-body" id="rpBody"></div>
+    </section>
+    <aside id="rightrail"></aside>
+  </main>
+  <footer id="statusbar"></footer>
+</div>
+<div id="overlay"></div>
+<div id="toasts"></div>
+<div id="printArea"></div>
+<!--ASSETS-->
+<script>/*JS*/</script>
+</body>
+</html>
